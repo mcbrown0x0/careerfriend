@@ -1,4 +1,4 @@
-﻿import { CalendarHeart, Mail } from "lucide-react";
+﻿import { CalendarHeart, Mail, Phone } from "lucide-react";
 import { chatHref, hasBookingUrl, hasLinkedin, mailtoHref, siteConfig } from "@/config/site";
 import { CopyEmail } from "./CopyEmail";
 import { Heart, Sparkle } from "./Doodles";
@@ -9,7 +9,8 @@ import { Signature } from "./Signature";
 import { SmartLink } from "./SmartLink";
 
 export function Contact() {
-  const { email, linkedinUrl } = siteConfig.contact;
+  const { email, phone, linkedinUrl } = siteConfig.contact;
+  const phoneHref = `tel:${phone.replace(/[^+\d]/g, "")}`;
 
   return (
     <section id="contact" className="px-3 pb-16 pt-10 sm:px-6 sm:pb-24 sm:pt-16">
@@ -65,6 +66,15 @@ export function Contact() {
                     <span className="break-all">{email}</span>
                   </a>
                   <CopyEmail email={email} />
+                </li>
+                <li>
+                  <a
+                    href={phoneHref}
+                    className="flex items-center gap-3 rounded-2xl bg-sage-light px-4 py-3 font-semibold text-forest-dark transition hover:bg-sage"
+                  >
+                    <Phone className="h-5 w-5 shrink-0" aria-hidden="true" />
+                    <span>{phone}</span>
+                  </a>
                 </li>
                 <li>
                   <SmartLink

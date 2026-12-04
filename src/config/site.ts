@@ -29,6 +29,8 @@ export const siteConfig = {
      * so nothing on the site is ever a dead link.
      */
     bookingUrl: process.env.NEXT_PUBLIC_BOOKING_URL || "",
+    /** Shown under the email on the contact card. Display format, any style works. */
+    phone: process.env.NEXT_PUBLIC_PHONE || "+1 908 589 5991",
     /** Hidden on the site while empty. */
     linkedinUrl: process.env.NEXT_PUBLIC_LINKEDIN_URL || "",
   },
