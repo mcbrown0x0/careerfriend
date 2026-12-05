@@ -3,115 +3,75 @@
 @tailwind utilities;
 
 @layer base {
-  html {
-    scroll-behavior: smooth;
-    scroll-padding-top: 5rem;
-    -webkit-text-size-adjust: 100%;
+  :root {
+    /* Design tokens as RGB triplets so Tailwind opacity modifiers work. */
+    --background: 247 247 247; /* #F7F7F7 page background */
+    --foreground: 37 37 37; /* #252525 primary text */
+    --card: 255 255 255; /* #FFFFFF */
+    --card-foreground: 37 37 37;
+    --primary: 37 88 172; /* #2558AC */
+    --primary-hover: 25 70 143; /* #19468F */
+    --primary-foreground: 255 255 255;
+    --secondary: 243 244 246; /* #F3F4F6 secondary background */
+    --muted: 243 244 246;
+    --muted-foreground: 102 102 102; /* #666666 secondary text */
+    --border: 221 221 221; /* #DDDDDD */
+    --input: 221 221 221;
+    --ring: 37 88 172;
+    --success: 228 243 231; /* #E4F3E7 positive background */
+    --success-foreground: 38 112 59; /* #26703B positive text */
+    --destructive: 185 28 28;
+    --radius: 0.5rem;
   }
 
-  @media (prefers-reduced-motion: reduce) {
-    html {
-      scroll-behavior: auto;
-    }
+  html {
+    -webkit-text-size-adjust: 100%;
+    scroll-behavior: smooth;
   }
 
   body {
-    @apply bg-cream font-sans text-charcoal antialiased;
-    font-size: 1.0625rem;
-    line-height: 1.7;
-    overflow-x: hidden;
+    @apply bg-background font-sans text-[15px] leading-6 text-foreground antialiased;
   }
 
   h1,
   h2,
   h3,
   h4 {
-    @apply font-serif text-forest-dark;
-    font-variation-settings: "SOFT" 100;
-    letter-spacing: -0.01em;
-  }
-
-  ::selection {
-    background: #f1d8c5;
-    color: #26423a;
+    @apply font-semibold tracking-tight;
   }
 
   :focus-visible {
-    outline: 3px solid #345747;
-    outline-offset: 3px;
-    border-radius: 0.5rem;
-  }
-}
-
-@layer components {
-  .wrap {
-    @apply mx-auto w-full max-w-6xl px-5 sm:px-8;
+    outline: 2px solid rgb(var(--ring));
+    outline-offset: 2px;
   }
 
-  .section {
-    @apply relative py-20 sm:py-28;
+  ::selection {
+    background: rgb(var(--primary) / 0.18);
   }
 
-  .eyebrow {
-    @apply font-hand text-2xl text-forest-soft sm:text-3xl;
-    line-height: 1;
-  }
-
-  .h2 {
-    @apply font-serif text-3xl font-semibold leading-[1.15] sm:text-4xl md:text-[2.75rem];
-  }
-
-  .btn {
-    @apply inline-flex items-center justify-center gap-2 rounded-full px-7 py-3.5 text-base font-semibold transition duration-300 ease-out;
-  }
-
-  .btn-primary {
-    @apply btn bg-forest text-white shadow-soft hover:-translate-y-0.5 hover:bg-forest-dark hover:shadow-lift;
-  }
-
-  .btn-soft {
-    @apply btn border-2 border-forest/25 bg-white/70 text-forest hover:-translate-y-0.5 hover:border-forest/60 hover:bg-white;
-  }
-
-  /* Soft organic blob corners */
-  .blob-a {
-    border-radius: 62% 38% 54% 46% / 48% 56% 44% 52%;
-  }
-  .blob-b {
-    border-radius: 41% 59% 38% 62% / 55% 42% 58% 45%;
-  }
-  .blob-c {
-    border-radius: 55% 45% 62% 38% / 40% 60% 40% 60%;
-  }
-
-  /* Paper-like grain so flat colors feel less digital */
-  .grain::before {
-    content: "";
-    position: absolute;
-    inset: 0;
-    pointer-events: none;
-    opacity: 0.35;
-    mix-blend-mode: multiply;
-    background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='160' height='160'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2' stitchTiles='stitch'/><feColorMatrix values='0 0 0 0 0.2  0 0 0 0 0.3  0 0 0 0 0.25  0 0 0 0.07 0'/></filter><rect width='100%' height='100%' filter='url(%23n)'/></svg>");
+  @media (prefers-reduced-motion: reduce) {
+    html {
+      scroll-behavior: auto;
+    }
+    *,
+    *::before,
+    *::after {
+      animation-duration: 0.01ms !important;
+      animation-iteration-count: 1 !important;
+      transition-duration: 0.01ms !important;
+    }
   }
 }
 
 @layer utilities {
-  .text-balance {
-    text-wrap: balance;
+  .scrollbar-thin {
+    scrollbar-width: thin;
+    scrollbar-color: #c4c4c4 transparent;
   }
-  .text-pretty {
-    text-wrap: pretty;
+  .scrollbar-none {
+    scrollbar-width: none;
   }
-}
-
-/* Honour reduced-motion for CSS-driven animation too */
-@media (prefers-reduced-motion: reduce) {
-  *,
-  *::before,
-  *::after {
-    animation-duration: 0.01ms !important;
-    animation-iteration-count: 1 !important;
-    transition-duration: 0.01ms !important;
+  .scrollbar-none::-webkit-scrollbar {
+    display: none;
   }
 }

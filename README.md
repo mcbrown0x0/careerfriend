@@ -1,82 +1,68 @@
-# CareerFriend.life
+# CareerFriend (employment platform mockup)
 
-A warm, personal, single-page website for Eric's independent career support service.
+An interactive frontend mockup of an Indeed-inspired employment platform for the US market, with a job seeker side and an
+employer side. **Everything is demonstration data.** There is no authentication, database, scraping, payments, external API,
+AI feature, or production business logic. State lives in React context and `localStorage`.
 
-Built with Next.js (App Router), TypeScript, Tailwind CSS, Framer Motion, and Lucide React.
-No database, no auth, no payments. It deploys to Vercel as a fully static site.
+## Stack
 
-## Run it locally
+Next.js 15 (App Router) · TypeScript · Tailwind CSS 3 · shadcn/ui-style components (Radix primitives + `class-variance-authority`) · Lucide React
+
+## Run it
 
 ```bash
 npm install
-npm run dev        # http://localhost:3000
-npm run build      # production build check
-npm run start      # serve the production build
+npm run dev          # http://localhost:3000
+npm run typecheck    # tsc --noEmit
+npm run lint         # eslint
+npm run build        # production build
 ```
 
-## Make it yours (everything lives in one file)
+## Routes
 
-Open **`src/config/site.ts`**:
-
-| What | Where |
+| Route | What it is |
 | --- | --- |
-| Email address | `contact.email` (or env `NEXT_PUBLIC_CONTACT_EMAIL`) |
-| Booking link (Calendly, Cal.com, ...) | `contact.bookingUrl` (or env `NEXT_PUBLIC_BOOKING_URL`) |
-| LinkedIn | `contact.linkedinUrl` (or env `NEXT_PUBLIC_LINKEDIN_URL`) |
-| Site URL, SEO title and description | `url`, `seo` |
+| `/` | Search bar and jobs browser. Personalized greeting when signed in (demo), otherwise "Find your next opportunity". |
+| `/jobs` | Main search: two independently scrolling columns (list + details), filters, sort, load more. |
+| `/jobs/[id]` | Dedicated details screen (phones, tablets, direct links) with sticky apply bar. |
+| `/saved-jobs` | Saved jobs, persisted in `localStorage`. |
+| `/career-support` | Informational page. |
+| `/profile`, `/messages` | Demo profile and inbox. |
+| `/login`, `/register` | Simulated forms (no accounts). |
+| `/about`, `/contact` | Lightweight pages. |
+| `/demo/external` | Clearly labelled stand-in for an employer's own site. |
+| `/employers`, `/employers/dashboard`, `/employers/post-job`, `/employers/jobs`, `/employers/applicants`, `/employers/messages` | Employer side. Posting a job adds it to the local dataset so it shows up in seeker search. |
 
-**Booking link:** until you set one, every "Let's Have a Chat" button opens a friendly pre-written
-email instead, so nothing is ever a dead link. Set it and the buttons open your scheduling page.
+## Behavior worth knowing
 
-**LinkedIn:** hidden everywhere until you add the URL.
+- **Internal jobs** ("Apply on CareerFriend") open a form; submitting records a demo application locally and says no real application was sent.
+- **External jobs** ("Apply on company website") show a redirect dialog and open a demo destination. Opening the link is **never** treated as a completed application.
+- Internal and external jobs share one search and one `Job` type.
+- The default state is a signed-in demo user (Alex Morgan). Use the profile menu, "Sign out (demo)", to see the guest view.
+- `localStorage` keys are prefixed `cf.`; clear them to reset the demo.
+- The site sets `noindex` and a disallow-all `robots.txt` because it contains only fictional data.
 
-**Imagery:** the site intentionally has no photo of Eric. The hero and contact card use the
-illustration in `src/components/CozyArt.tsx` (coffee, plants and a sun, with no people in it).
+## Project layout
 
-**Copy:** page text lives in the components under `src/components/`. FAQ answers are in `src/config/faqs.ts`.
+```
+src/
+  app/            routes: (site) group for job seekers, employers/ for the employer side
+  components/
+    ui/           shadcn-style primitives (button, input, dialog, popover, tooltip, toast ...)
+    layout/       headers, footer, logo, page shell
+    jobs/         search bar, filters, job card, job details, apply flows
+    employer/     post-job form, manage jobs, dashboard
+    pages/        client views for pages (home, saved, profile, messages ...)
+  data/           mock companies, role templates, jobs, people (replace with an API)
+  services/       async mock service (swap bodies for fetch calls later)
+  lib/            search/filter/sort utilities, formatting, labels, validation
+  store/          JobsProvider (context + localStorage)
+  types/          shared Job model
+  config/         site config and navigation
+```
 
-**Privacy page:** `src/app/privacy/page.tsx` is an honest plain-English starter. Please read it
-and adjust it to match how you actually handle information (and have it reviewed if needed).
+To connect a backend later, replace `src/data` and the functions in `src/services/jobs.ts`, and move `src/store/jobs-store.tsx` to server state. Components depend only on the types in `src/types/job.ts`.
 
-## Deploy to Vercel
+## Design tokens
 
-1. Push this folder to a GitHub, GitLab, or Bitbucket repository.
-2. Go to [vercel.com/new](https://vercel.com/new) and import the repository.
-   Vercel detects Next.js automatically, so leave the defaults (build `next build`).
-3. (Optional) Under **Environment Variables**, add `NEXT_PUBLIC_SITE_URL=https://careerfriend.life`,
-   plus `NEXT_PUBLIC_BOOKING_URL`, `NEXT_PUBLIC_CONTACT_EMAIL`, and `NEXT_PUBLIC_LINKEDIN_URL`
-   if you prefer not to edit the config file.
-4. Click **Deploy**.
-
-Prefer the CLI? `npm i -g vercel`, then run `vercel` and later `vercel --prod` in this folder.
-
-## Connect careerfriend.life
-
-1. In Vercel, open the project, then **Settings > Domains**, add `careerfriend.life`, and also
-   `www.careerfriend.life`. Choose which one redirects to the other (the apex `careerfriend.life` is recommended as primary).
-2. At your domain registrar's DNS settings, add the records Vercel shows you. Typically:
-   - **A** record: host `@` pointing to `76.76.21.21`
-   - **CNAME** record: host `www` pointing to `cname.vercel-dns.com`
-
-   (Vercel displays the exact values for your project. Use those if they differ.)
-   Alternatively, switch the domain's nameservers to Vercel's and it handles DNS for you.
-3. Wait for DNS to propagate (minutes to a few hours). Vercel issues the HTTPS certificate automatically.
-4. Make sure `NEXT_PUBLIC_SITE_URL` (or `url` in `src/config/site.ts`) is `https://careerfriend.life`
-   so the sitemap, canonical URLs, and social previews all use the real domain.
-
-## After launch checklist
-
-- [ ] Set your booking URL and LinkedIn URL
-- [ ] Confirm `ericho@careerfriend.life` actually receives mail (or change it)
-- [ ] Review the privacy policy text
-- [ ] Check the share preview with a link-preview tool (the Open Graph image is generated at `/opengraph-image`)
-- [ ] Submit `https://careerfriend.life/sitemap.xml` to Google Search Console
-
-## What's included
-
-- Sticky header with accessible mobile menu (Escape to close, `aria-expanded`, active section highlight)
-- Smooth anchor scrolling, gentle scroll animations, full `prefers-reduced-motion` support
-- Accessible FAQ accordion (buttons, `aria-expanded`, `aria-controls`, labelled regions)
-- SEO: title, description, canonical, Open Graph and Twitter metadata, generated OG image,
-  `sitemap.xml`, `robots.txt`, JSON-LD (Person, WebSite, FAQPage)
-- Custom favicon (`src/app/icon.svg`) and Apple touch icon
+Primary `#2558AC` (hover `#19468F`), background `#F7F7F7`, secondary `#F3F4F6`, border `#DDDDDD`, text `#252525`, secondary text `#666666`, positive `#E4F3E7` / `#26703B`. Light mode only. Tokens are CSS variables in `src/app/globals.css`, mapped in `tailwind.config.ts`.

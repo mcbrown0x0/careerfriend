@@ -1,98 +1,51 @@
 import type { Metadata, Viewport } from "next";
-import { Caveat, DM_Sans, Fraunces } from "next/font/google";
+import { Inter } from "next/font/google";
 import "./globals.css";
 import { siteConfig } from "@/config/site";
-import { MotionProvider } from "@/components/MotionProvider";
+import { TooltipProvider } from "@/components/ui/tooltip";
+import { ToastProvider } from "@/components/ui/toast";
+import { JobsProvider } from "@/store/jobs-store";
 
-const serif = Fraunces({
-  subsets: ["latin"],
-  axes: ["SOFT", "opsz"],
-  variable: "--font-serif",
-  display: "swap",
-});
-
-const sans = DM_Sans({
+const inter = Inter({
   subsets: ["latin"],
   variable: "--font-sans",
   display: "swap",
 });
 
-const hand = Caveat({
-  subsets: ["latin"],
-  weight: ["500", "700"],
-  variable: "--font-hand",
-  display: "swap",
-});
-
 export const metadata: Metadata = {
   metadataBase: new URL(siteConfig.url),
-  title: siteConfig.seo.title,
-  description: siteConfig.seo.description,
-  applicationName: siteConfig.brand,
-  authors: [{ name: siteConfig.name }],
-  creator: siteConfig.name,
-  alternates: { canonical: "/" },
-  openGraph: {
-    type: "website",
-    url: "/",
-    siteName: siteConfig.brand,
-    title: siteConfig.seo.title,
-    description: siteConfig.seo.description,
-    locale: "en_US",
+  title: {
+    default: "CareerFriend | Find jobs (design mockup)",
+    template: "%s | CareerFriend",
   },
-  twitter: {
-    card: "summary_large_image",
-    title: siteConfig.seo.title,
-    description: siteConfig.seo.description,
-  },
-  robots: { index: true, follow: true },
+  description: siteConfig.description,
+  applicationName: siteConfig.name,
+  // This is a UI mockup with fictional data. Keep it out of search indexes.
+  robots: { index: false, follow: false },
 };
 
 export const viewport: Viewport = {
+  themeColor: "#ffffff",
+  colorScheme: "light",
   width: "device-width",
   initialScale: 1,
-  themeColor: "#FAF8F3",
-};
-
-const jsonLd = {
-  "@context": "https://schema.org",
-  "@graph": [
-    {
-      "@type": "WebSite",
-      "@id": `${siteConfig.url}/#website`,
-      url: siteConfig.url,
-      name: siteConfig.brand,
-      description: siteConfig.seo.description,
-      inLanguage: "en-US",
-    },
-    {
-      "@type": "Person",
-      "@id": `${siteConfig.url}/#eric`,
-      name: siteConfig.name,
-      url: siteConfig.url,
-      description:
-        "Independent technology professional helping job seekers with career guidance, job search assistance, interview preparation, and ongoing technical support.",
-      email: siteConfig.contact.email,
-      ...(siteConfig.contact.linkedinUrl ? { sameAs: [siteConfig.contact.linkedinUrl] } : {}),
-    },
-  ],
 };
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
-    <html lang="en" className={`${serif.variable} ${sans.variable} ${hand.variable}`}>
-      <body>
+    <html lang="en" className={inter.variable}>
+      <body className="min-h-dvh antialiased">
         <a
           href="#main"
-          className="sr-only z-[100] rounded-full bg-forest px-5 py-3 font-semibold text-white focus:not-sr-only focus:fixed focus:left-4 focus:top-4"
+          className="sr-only focus:not-sr-only focus:fixed focus:left-3 focus:top-3 focus:z-[80] focus:rounded-md focus:bg-primary focus:px-4 focus:py-2 focus:text-white"
         >
-          Skip to content
+          Skip to main content
         </a>
-        <MotionProvider>{children}</MotionProvider>
-        <script
-          type="application/ld+json"
-          dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
-        />
+        <TooltipProvider delayDuration={250} skipDelayDuration={100}>
+          <ToastProvider>
+            <JobsProvider>{children}</JobsProvider>
+          </ToastProvider>
+        </TooltipProvider>
       </body>
     </html>
   );

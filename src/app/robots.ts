@@ -1,10 +1,6 @@
 import type { MetadataRoute } from "next";
-import { siteConfig } from "@/config/site";
 
+// The mockup contains only fictional data, so crawlers are asked to stay away.
 export default function robots(): MetadataRoute.Robots {
-  return {
-    rules: [{ userAgent: "*", allow: "/" }],
-    sitemap: `${siteConfig.url}/sitemap.xml`,
-    host: siteConfig.url,
-  };
+  return { rules: { userAgent: "*", disallow: "/" } };
 }

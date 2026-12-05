@@ -1,0 +1,248 @@
+import type { Company } from "@/types/job";
+
+/** All companies are fictional. Any resemblance to real organizations is coincidental. */
+export const companies: Record<string, Company> = {
+  "northwind-health": {
+    id: "northwind-health",
+    name: "Northwind Health",
+    initials: "NH",
+    color: "#2F6F6D",
+    industry: "Healthcare",
+    size: "5,000+ employees",
+    headquarters: "Minneapolis, MN",
+    about:
+      "Northwind Health is a fictional regional health system used in this demonstration. Its technology teams support clinics, patient scheduling, and internal tools.",
+    rating: 4.0,
+  },
+  bluepine: {
+    id: "bluepine",
+    name: "Bluepine Software",
+    initials: "BP",
+    color: "#2558AC",
+    industry: "Software",
+    size: "201 to 500 employees",
+    headquarters: "Seattle, WA",
+    about:
+      "Bluepine Software is a fictional company that makes scheduling and workflow software for small businesses. Teams work in small, cross-functional groups.",
+    rating: 4.3,
+  },
+  "harbor-vale": {
+    id: "harbor-vale",
+    name: "Harbor & Vale Logistics",
+    initials: "HV",
+    color: "#7A4B2A",
+    industry: "Logistics",
+    size: "1,001 to 5,000 employees",
+    headquarters: "Atlanta, GA",
+    about:
+      "Harbor & Vale Logistics is a fictional freight and warehousing company. Its technology group builds tracking and planning tools for dispatchers and drivers.",
+    rating: 3.8,
+  },
+  "lumen-ridge": {
+    id: "lumen-ridge",
+    name: "Lumen Ridge Analytics",
+    initials: "LR",
+    color: "#5B3FA0",
+    industry: "Data and analytics",
+    size: "51 to 200 employees",
+    headquarters: "Denver, CO",
+    about:
+      "Lumen Ridge Analytics is a fictional analytics consultancy that helps mid-sized organizations understand their operational data.",
+    rating: 4.4,
+  },
+  "cedar-point": {
+    id: "cedar-point",
+    name: "Cedar Point Credit Union",
+    initials: "CP",
+    color: "#1E7A4C",
+    industry: "Financial services",
+    size: "501 to 1,000 employees",
+    headquarters: "Columbus, OH",
+    about:
+      "Cedar Point Credit Union is a fictional member-owned financial cooperative focused on friendly, local service.",
+    rating: 4.1,
+  },
+  "orbital-grid": {
+    id: "orbital-grid",
+    name: "Orbital Grid",
+    initials: "OG",
+    color: "#1F2937",
+    industry: "Cloud infrastructure",
+    size: "201 to 500 employees",
+    headquarters: "Austin, TX",
+    about:
+      "Orbital Grid is a fictional infrastructure company that provides hosting and deployment tooling to engineering teams.",
+    rating: 4.2,
+  },
+  "fernwood-edu": {
+    id: "fernwood-edu",
+    name: "Fernwood Education",
+    initials: "FE",
+    color: "#B45309",
+    industry: "Education technology",
+    size: "51 to 200 employees",
+    headquarters: "Madison, WI",
+    about:
+      "Fernwood Education is a fictional company building classroom tools used by teachers and school districts.",
+    rating: 4.0,
+  },
+  tallgrass: {
+    id: "tallgrass",
+    name: "Tallgrass Energy Systems",
+    initials: "TE",
+    color: "#3F6212",
+    industry: "Energy",
+    size: "1,001 to 5,000 employees",
+    headquarters: "Dallas, TX",
+    about:
+      "Tallgrass Energy Systems is a fictional energy provider. Its IT organization keeps field operations and customer systems running.",
+    rating: 3.9,
+  },
+  "meridian-cloud": {
+    id: "meridian-cloud",
+    name: "Meridian Cloudworks",
+    initials: "MC",
+    color: "#0E7490",
+    industry: "Cloud services",
+    size: "501 to 1,000 employees",
+    headquarters: "Raleigh, NC",
+    about:
+      "Meridian Cloudworks is a fictional managed cloud provider supporting regional businesses and public agencies.",
+    rating: 4.2,
+  },
+  copperline: {
+    id: "copperline",
+    name: "Copperline Retail",
+    initials: "CR",
+    color: "#9A3412",
+    industry: "Retail",
+    size: "10,000+ employees",
+    headquarters: "Phoenix, AZ",
+    about:
+      "Copperline Retail is a fictional home goods retailer with stores and an online shop across the Southwest.",
+    rating: 3.6,
+  },
+  "sparrow-labs": {
+    id: "sparrow-labs",
+    name: "Sparrow Labs",
+    initials: "SL",
+    color: "#BE185D",
+    industry: "AI research",
+    size: "11 to 50 employees",
+    headquarters: "San Diego, CA",
+    about:
+      "Sparrow Labs is a fictional small research company working on language tools and model evaluation.",
+    rating: 4.5,
+  },
+  "alder-media": {
+    id: "alder-media",
+    name: "Alder Street Media",
+    initials: "AM",
+    color: "#6D28D9",
+    industry: "Media",
+    size: "201 to 500 employees",
+    headquarters: "Chicago, IL",
+    about:
+      "Alder Street Media is a fictional digital publisher with newsletters, podcasts, and a subscription website.",
+    rating: 3.9,
+  },
+  quillstone: {
+    id: "quillstone",
+    name: "Quillstone Legal Tech",
+    initials: "QL",
+    color: "#374151",
+    industry: "Legal technology",
+    size: "51 to 200 employees",
+    headquarters: "Boston, MA",
+    about:
+      "Quillstone Legal Tech is a fictional company that builds document and case management software for law firms.",
+    rating: 4.1,
+  },
+  "redwood-care": {
+    id: "redwood-care",
+    name: "Redwood Care Network",
+    initials: "RC",
+    color: "#B91C1C",
+    industry: "Healthcare services",
+    size: "1,001 to 5,000 employees",
+    headquarters: "Portland, OR",
+    about:
+      "Redwood Care Network is a fictional group of community clinics. Its IT and support teams help clinicians stay focused on patients.",
+    rating: 3.7,
+  },
+  ironbridge: {
+    id: "ironbridge",
+    name: "Ironbridge Manufacturing",
+    initials: "IM",
+    color: "#44403C",
+    industry: "Manufacturing",
+    size: "1,001 to 5,000 employees",
+    headquarters: "Pittsburgh, PA",
+    about:
+      "Ironbridge Manufacturing is a fictional maker of industrial equipment with plants in the Mid-Atlantic and Midwest.",
+    rating: 3.8,
+  },
+  pinecrest: {
+    id: "pinecrest",
+    name: "Pinecrest Insurance Group",
+    initials: "PI",
+    color: "#1D4ED8",
+    industry: "Insurance",
+    size: "501 to 1,000 employees",
+    headquarters: "Charlotte, NC",
+    about:
+      "Pinecrest Insurance Group is a fictional regional insurer serving homeowners and small businesses.",
+    rating: 3.9,
+  },
+  kestrel: {
+    id: "kestrel",
+    name: "Kestrel Robotics",
+    initials: "KR",
+    color: "#0F766E",
+    industry: "Robotics",
+    size: "51 to 200 employees",
+    headquarters: "Salt Lake City, UT",
+    about:
+      "Kestrel Robotics is a fictional company designing warehouse robots and the software that coordinates them.",
+    rating: 4.3,
+  },
+  brightwater: {
+    id: "brightwater",
+    name: "Brightwater Utilities",
+    initials: "BU",
+    color: "#0369A1",
+    industry: "Utilities",
+    size: "501 to 1,000 employees",
+    headquarters: "Tampa, FL",
+    about:
+      "Brightwater Utilities is a fictional water and power utility serving communities along the Gulf Coast.",
+    rating: 3.7,
+  },
+  "maple-main": {
+    id: "maple-main",
+    name: "Maple & Main Foods",
+    initials: "MM",
+    color: "#A16207",
+    industry: "Food and beverage",
+    size: "201 to 500 employees",
+    headquarters: "Kansas City, MO",
+    about:
+      "Maple & Main Foods is a fictional regional food producer and distributor with a small corporate office.",
+    rating: 3.8,
+  },
+  "summit-trail": {
+    id: "summit-trail",
+    name: "Summit Trail Outfitters",
+    initials: "ST",
+    color: "#166534",
+    industry: "Outdoor retail",
+    size: "201 to 500 employees",
+    headquarters: "Nashville, TN",
+    about:
+      "Summit Trail Outfitters is a fictional outdoor gear retailer with a busy online store and a friendly support team.",
+    rating: 4.0,
+  },
+};
+
+/** The fictional employer used for the employer-side demonstration screens. */
+export const DEMO_EMPLOYER_COMPANY_ID = "northwind-health";
